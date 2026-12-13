@@ -396,16 +396,6 @@ body.theme-start .back{display:none}
 .pack.dark .btn{background:#fff;color:var(--dark)}
 @media (max-width:760px){.packs{grid-template-columns:1fr}.pack{padding:22px 20px 24px}.pack .btn{align-self:stretch}}
 
-#devsw{position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #E6E0D6;border-radius:999px;padding:4px 6px 4px 12px;box-shadow:0 6px 18px rgba(57,53,46,.18);font-family:var(--font);font-size:12px;color:var(--muted)}
-#devsw button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;color:var(--text);cursor:pointer}
-#devsw button.on{background:var(--brown);color:#fff}
-#devframe{display:none}
-html.dev-m body>*:not(#devsw):not(#devframe){display:none!important}
-html.dev-m body{background:#E9E5DE;min-height:100vh}
-html.dev-m #devframe{display:flex;justify-content:center;padding:70px 20px 40px}
-html.dev-m .phone{width:390px;height:844px;background:#111;border-radius:44px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-html.dev-m .phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
-html.in-frame #devsw,html.in-frame #devframe{display:none!important}
 </style></head><body>
 <title>Сайт SAN Dental (Copy)</title><meta content="Стоматология SAN Dental в Атырау: лечение детей и взрослых, лечение во сне, профессиональная чистка, брекеты, имплантация. Два филиала: Сейфуллина 5В и Абулхаир хана 69/5." name="description"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&amp;display=swap" rel="stylesheet"/><style>:root{
   --brown:#72512A; --beige:#DFD7CA; --off:#F5F4F1; --dark:#39352E; --dark2:#3F3A31; --btn:#857667;
@@ -1108,6 +1098,41 @@ body.theme-start header.site,body.theme-start footer.site{display:none!important
   .start .top h1{font-size:20px;letter-spacing:.22em}
   .start .half h2{font-size:24px}
   .guar-line{align-items:flex-start}
+}
+/* Более плотное использование пространства на ноутбуках и широких экранах */
+@media (min-width:1181px){
+  :root{--wrap:1480px}
+  body{font-size:17px}
+  .wrap{padding-inline:32px}
+  h1{font-size:58px}
+  h2{font-size:42px}
+  h3{font-size:22px}
+  .lead{font-size:19px}
+  .small{font-size:15px}
+  section.blk{padding-block:84px 60px}
+  section.blk.alt{padding-block:76px}
+  .hd{max-width:82ch;margin-bottom:44px}
+  .hero-wrap .hd{padding:62px 0 68px}
+  .hero-wrap .hd h1{font-size:52px}
+  .hero-wrap .hd .lead{font-size:20px}
+  header.site.shead .srow{padding:15px 0}
+  header.site.shead .slogo .mark svg{height:40px}
+  header.site.shead .smenu{gap:6px}
+  header.site.shead .smenu a,
+  header.site.shead .smenu .dd summary{font-size:14px;padding:9px 14px}
+  .back{font-size:14px;padding:9px 14px}
+  .grid{gap:28px}
+  .card{padding:24px 20px 22px}
+  .card h3,.works .card b,.doc h3,.useful .body h3{font-size:23px}
+  .card p.muted,.works .card p.small,.doc .small,.rev .card p.txt{font-size:15.5px}
+  .filters{gap:10px;margin-bottom:34px}
+  .filters button{font-size:15.5px;padding:10px 17px}
+  .btn{font-size:16px;padding:16px 32px}
+}
+@media (min-width:601px) and (max-width:1180px){
+  :root{--wrap:100%}
+  .wrap{padding-inline:32px}
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
 }
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "SAN Dental", "url": "https://sandental.kz", "telephone": "+77750070087", "address": [{"@type": "PostalAddress", "streetAddress": "Сейфуллина 5В", "addressLocality": "Атырау", "addressCountry": "KZ"}, {"@type": "PostalAddress", "streetAddress": "Абулхаир хана 69/5", "addressLocality": "Атырау", "addressCountry": "KZ"}], "sameAs": ["https://instagram.com/sandental_family", "https://instagram.com/sandental_expert"]}</script><header class="site shead h-family"><div class="wrap"><div class="srow">
 <a class="back" href="#start" title="На главную SAN Dental Clinic">← Главная</a>
@@ -2247,13 +2272,5 @@ body.theme-start header.site,body.theme-start footer.site{display:none!important
 <ul class="clean" style="margin-bottom:18px"><li>Расскажите о ситуации до приезда: менеджер уточнит детали, врач подскажет, что можно сделать в вашем случае</li><li>Консультацию и первый этап лечения планируем в один приезд</li><li>Помогаем подобрать даты, подсказываем, где остановиться, и остаёмся на связи после возвращения домой</li><li>Гарантия действует независимо от того, в каком городе вы живёте</li></ul>
 <div class="chips"><a class="btn" data-inactive="1" data-lead="Спланировать приезд" href="javascript:void(0)">Спланировать приезд</a><button class="btn ghost" data-close="" type="button">Закрыть</button></div></dialog><dialog id="lead"><h3>Получить консультацию</h3><p class="muted" style="margin-bottom:16px">Оставьте имя и номер, менеджер свяжется с вами и подберёт удобное время.</p>
 <form class="f" data-form="lead"><label>Имя<input name="name" placeholder="Как к вам обращаться" required="" type="text"/></label><label>Номер телефона<input name="phone" placeholder="+7" required="" type="tel"/></label><label class="age" hidden="">Возраст ребёнка<input name="age" placeholder="Например, 5 лет" type="text"/></label>
-<button class="btn" type="submit">Отправить</button><button class="btn ghost" data-close="" type="button">Закрыть</button><p class="small muted">Нажимая кнопку, вы соглашаетесь на обработку данных.</p><p class="ok" hidden=""><b>Спасибо.</b> Менеджер свяжется с вами в ближайшее время.</p></form></dialog><div id="devsw"><span>Вид:</span><button class="on" data-dev="d" type="button">Компьютер</button><button data-dev="m" type="button">Телефон</button></div>
-<div id="devframe"><div class="phone"><iframe name="sd-phone" title="Мобильная версия"></iframe></div></div>
-<script>(function(){if(window.name==='sd-phone'){document.documentElement.classList.add('in-frame');return;}
-var sw=document.getElementById('devsw'),fr=document.getElementById('devframe'),ifr=fr.querySelector('iframe');
-function set(m){document.documentElement.classList.toggle('dev-m',m==='m');sw.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-dev')===m)});
- if(m==='m'){ifr.src=location.href;}else{try{if(ifr.contentWindow&&ifr.contentWindow.location.hash){location.hash=ifr.contentWindow.location.hash}}catch(e){}ifr.src='about:blank';}
- try{localStorage.setItem('sd-dev',m)}catch(e){}}
-sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.getAttribute('data-dev'))});
-var saved='d';try{saved=localStorage.getItem('sd-dev')||'d'}catch(e){} if(saved==='m')set('m');})();</script></body></html>
+<button class="btn" type="submit">Отправить</button><button class="btn ghost" data-close="" type="button">Закрыть</button><p class="small muted">Нажимая кнопку, вы соглашаетесь на обработку данных.</p><p class="ok" hidden=""><b>Спасибо.</b> Менеджер свяжется с вами в ближайшее время.</p></form></dialog></body></html>
 </body></html>

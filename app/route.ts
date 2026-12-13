@@ -4,12 +4,7 @@ import analyticsClient from "@/site-template/analytics-client.js?raw";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const productionOverrides = `
-    <style>
-      #devsw, #devframe { display: none !important; }
-    </style>
-    <script>${analyticsClient.replaceAll("</script>", "<\\/script>")}</script>
-  `;
+  const productionOverrides = `<script>${analyticsClient.replaceAll("</script>", "<\\/script>")}</script>`;
   const html = siteHtml.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${productionOverrides}</body>`);
 
   return new Response(html, {
