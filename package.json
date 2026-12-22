@@ -10,7 +10,8 @@
     "dev": "vinext dev",
     "build": "vinext build",
     "start": "vinext start --hostname 0.0.0.0",
-    "migrate": "node scripts/migrate.mjs"
+    "migrate": "node scripts/migrate.mjs",
+    "build:preview": "node scripts/build-static-preview.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
