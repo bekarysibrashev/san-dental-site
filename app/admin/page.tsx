@@ -1,6 +1,5 @@
 import { database } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
-import { signOutPath } from "@/app/chatgpt-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -43,32 +42,31 @@ export default async function AdminPage() {
   }
 
   const db = database();
-  const [eventSummary, leadSummary, buttonResult, leadResult] = await Promise.all([
-    db
-      .prepare(
+  const [eventSummaryResult, leadSummaryResult, buttonResult, leadResult] = await Promise.all([
+    db.query<Record<string, number>>(
         `SELECT
           SUM(CASE WHEN event_name = 'page_view' THEN 1 ELSE 0 END) AS page_views,
           SUM(CASE WHEN event_name = 'click' THEN 1 ELSE 0 END) AS clicks,
           COUNT(DISTINCT visitor_id) AS unique_visitors
         FROM events`,
-      )
-      .first<Record<string, number>>(),
-    db.prepare("SELECT COUNT(*) AS leads FROM leads").first<{ leads: number }>(),
-    db
-      .prepare(
+    ),
+    db.query<{ leads: string }>("SELECT COUNT(*) AS leads FROM leads"),
+    db.query<ButtonRow>(
         `SELECT button_id, MAX(button_text) AS button_text, MAX(page_hash) AS page_hash,
           COUNT(*) AS clicks, COUNT(DISTINCT visitor_id) AS unique_visitors
         FROM events WHERE event_name = 'click'
         GROUP BY button_id ORDER BY clicks DESC LIMIT 150`,
-      )
-      .all<ButtonRow>(),
-    db
-      .prepare(
+    ),
+    db.query<LeadRow>(
         `SELECT id, created_at, name, phone, age, source_label, page_hash, utm_source, sheets_status
         FROM leads ORDER BY id DESC LIMIT 200`,
-      )
-      .all<LeadRow>(),
+    ),
   ]);
+
+  const eventSummary = eventSummaryResult.rows[0];
+  const leadSummary = leadSummaryResult.rows[0];
+  const buttonRows = buttonResult.rows;
+  const leads = leadResult.rows;
 
   const summary: Summary = {
     page_views: Number(eventSummary?.page_views || 0),
@@ -86,7 +84,9 @@ export default async function AdminPage() {
             <h1 className="mt-1 text-3xl font-semibold">Статистика сайта</h1>
             <p className="mt-2 text-sm text-[#6f675e]">Администратор: {auth.user.email}</p>
           </div>
-          <a className="text-sm underline underline-offset-4" href={signOutPath("/")}>Выйти</a>
+          <form action="/api/admin/logout" method="post">
+            <button className="text-sm underline underline-offset-4" type="submit">Выйти</button>
+          </form>
         </header>
 
         {!auth.allowlistConfigured && (
@@ -115,8 +115,8 @@ export default async function AdminPage() {
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="bg-[#f5f2ed] text-[#70685f]"><tr><th className="px-5 py-3">Кнопка</th><th className="px-5 py-3">Страница</th><th className="px-5 py-3">Клики</th><th className="px-5 py-3">Люди</th></tr></thead>
               <tbody>
-                {buttonResult.results.map((row) => <tr key={row.button_id} className="border-t border-[#eee9e2]"><td className="px-5 py-3 font-medium">{row.button_text || row.button_id}</td><td className="px-5 py-3 text-[#70685f]">{row.page_hash}</td><td className="px-5 py-3">{row.clicks}</td><td className="px-5 py-3">{row.unique_visitors}</td></tr>)}
-                {!buttonResult.results.length && <tr><td className="px-5 py-8 text-[#70685f]" colSpan={4}>Кликов пока нет.</td></tr>}
+                {buttonRows.map((row) => <tr key={row.button_id} className="border-t border-[#eee9e2]"><td className="px-5 py-3 font-medium">{row.button_text || row.button_id}</td><td className="px-5 py-3 text-[#70685f]">{row.page_hash}</td><td className="px-5 py-3">{row.clicks}</td><td className="px-5 py-3">{row.unique_visitors}</td></tr>)}
+                {!buttonRows.length && <tr><td className="px-5 py-8 text-[#70685f]" colSpan={4}>Кликов пока нет.</td></tr>}
               </tbody>
             </table>
           </div>
@@ -128,8 +128,8 @@ export default async function AdminPage() {
             <table className="w-full min-w-[980px] text-left text-sm">
               <thead className="bg-[#f5f2ed] text-[#70685f]"><tr><th className="px-5 py-3">Дата</th><th className="px-5 py-3">Имя</th><th className="px-5 py-3">Телефон</th><th className="px-5 py-3">Возраст</th><th className="px-5 py-3">Обращение</th><th className="px-5 py-3">Источник</th><th className="px-5 py-3">Google Sheets</th></tr></thead>
               <tbody>
-                {leadResult.results.map((lead) => <tr key={lead.id} className="border-t border-[#eee9e2]"><td className="whitespace-nowrap px-5 py-3">{lead.created_at}</td><td className="px-5 py-3 font-medium">{lead.name || "—"}</td><td className="px-5 py-3">{lead.phone}</td><td className="px-5 py-3">{lead.age || "—"}</td><td className="px-5 py-3">{lead.source_label || lead.page_hash}</td><td className="px-5 py-3">{lead.utm_source || "Прямой"}</td><td className="px-5 py-3">{lead.sheets_status === "synced" ? "Записано" : lead.sheets_status === "failed" ? "Ошибка" : "Ожидает"}</td></tr>)}
-                {!leadResult.results.length && <tr><td className="px-5 py-8 text-[#70685f]" colSpan={7}>Обращений пока нет.</td></tr>}
+                {leads.map((lead) => <tr key={lead.id} className="border-t border-[#eee9e2]"><td className="whitespace-nowrap px-5 py-3">{new Date(lead.created_at).toLocaleString("ru-RU")}</td><td className="px-5 py-3 font-medium">{lead.name || "—"}</td><td className="px-5 py-3">{lead.phone}</td><td className="px-5 py-3">{lead.age || "—"}</td><td className="px-5 py-3">{lead.source_label || lead.page_hash}</td><td className="px-5 py-3">{lead.utm_source || "Прямой"}</td><td className="px-5 py-3">{lead.sheets_status === "synced" ? "Записано" : lead.sheets_status === "failed" ? "Ошибка" : "Ожидает"}</td></tr>)}
+                {!leads.length && <tr><td className="px-5 py-8 text-[#70685f]" colSpan={7}>Обращений пока нет.</td></tr>}
               </tbody>
             </table>
           </div>

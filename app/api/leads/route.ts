@@ -38,15 +38,14 @@ export async function POST(request: Request) {
       device: clean(body.device, 30),
     };
 
-    const result = await database()
-      .prepare(
+    const result = await database().query<{ id: string }>(
         `INSERT INTO leads (
           name, phone, age, form_name, source_label, page_hash, page_title,
           visitor_id, session_id, referrer, utm_source, utm_medium, utm_campaign,
           device, fields_json, sheets_status
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
-      )
-      .bind(
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, 'pending')
+        RETURNING id`,
+      [
         values.name,
         values.phone,
         values.age,
@@ -62,10 +61,9 @@ export async function POST(request: Request) {
         values.utmCampaign,
         values.device,
         JSON.stringify(fields),
-      )
-      .run();
+      ]);
 
-    const id = Number(result.meta.last_row_id);
+    const id = Number(result.rows[0]?.id);
     const createdAt = new Date().toISOString();
     const sheetsStatus = await syncLeadToGoogleSheets({ id, createdAt, ...values, fields });
     return jsonResponse({ ok: true, id, sheetsStatus });

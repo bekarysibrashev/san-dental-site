@@ -10,14 +10,12 @@ export async function POST(request: Request) {
     const eventName = clean(body.eventName, 40);
     if (!allowedEvents.has(eventName)) return jsonResponse({ ok: false }, 400);
 
-    await database()
-      .prepare(
+    await database().query(
         `INSERT INTO events (
           event_name, button_id, button_text, target_href, page_hash, page_title,
           visitor_id, session_id, referrer, utm_source, utm_medium, utm_campaign, device
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      )
-      .bind(
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
+      [
         eventName,
         clean(body.buttonId, 180),
         clean(body.buttonText, 240),
@@ -31,8 +29,7 @@ export async function POST(request: Request) {
         clean(body.utmMedium, 200),
         clean(body.utmCampaign, 200),
         clean(body.device, 30),
-      )
-      .run();
+      ]);
 
     return jsonResponse({ ok: true });
   } catch {

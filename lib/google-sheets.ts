@@ -1,4 +1,3 @@
-import { env } from "cloudflare:workers";
 import { clean, database } from "@/lib/db";
 
 type SheetLead = {
@@ -20,8 +19,8 @@ type SheetLead = {
 };
 
 export async function syncLeadToGoogleSheets(lead: SheetLead) {
-  const url = clean(env.GOOGLE_SHEETS_WEBHOOK_URL, 1000);
-  const secret = clean(env.GOOGLE_SHEETS_SECRET, 500);
+  const url = clean(process.env.GOOGLE_SHEETS_WEBHOOK_URL, 1000);
+  const secret = clean(process.env.GOOGLE_SHEETS_SECRET, 500);
   if (!url || !secret) return "not_configured";
   if (!url.startsWith("https://script.google.com/macros/s/")) return "invalid_url";
 
@@ -35,10 +34,10 @@ export async function syncLeadToGoogleSheets(lead: SheetLead) {
     if (!response.ok) throw new Error(`sheets_${response.status}`);
     const result = (await response.json().catch(() => null)) as { ok?: boolean } | null;
     if (!result?.ok) throw new Error("sheets_rejected");
-    await database().prepare("UPDATE leads SET sheets_status = 'synced' WHERE id = ?").bind(lead.id).run();
+    await database().query("UPDATE leads SET sheets_status = 'synced' WHERE id = $1", [lead.id]);
     return "synced";
   } catch {
-    await database().prepare("UPDATE leads SET sheets_status = 'failed' WHERE id = ?").bind(lead.id).run();
+    await database().query("UPDATE leads SET sheets_status = 'failed' WHERE id = $1", [lead.id]);
     return "failed";
   }
 }
