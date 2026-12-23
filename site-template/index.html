@@ -763,7 +763,7 @@ main.page[hidden]{display:none}
 /* Desktop presentation matches the reference at 125% scale.
    CSS zoom participates in layout, so the page stays within the viewport. */
 @media (min-width:1200px){
-  body{zoom:1.25}
+  body{zoom:1.15}
 }
 /* ===== mobile ===== */
 @media (max-width:1100px){
@@ -1173,6 +1173,32 @@ body.theme-start header.site,body.theme-start footer.site{display:none!important
 #page-start .halves .half .btn{align-self:stretch;text-align:center;padding-left:12px;padding-right:12px;font-size:13px}
 #page-start .halves .half .big{left:18px;font-size:26px}
 #page-start .halves .half svg{right:18px;height:28px!important}
+}
+/* гармония: мелкие правки размеров и отступов */
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+@media (min-width:1024px){
+#page-start .spick{padding:40px 0 12px}
+#page-start .spick .hd.center{margin-bottom:28px}
+#page-start .spick .hd.center h1{font-size:40px;letter-spacing:-.005em;margin-bottom:14px}
+#page-start .spick .hd.center .lead{font-size:15.5px;line-height:1.65;max-width:68ch;margin-left:auto;margin-right:auto}
+#page-start .spick .pick{margin-top:14px;font-size:11px}
+#page-start .smenu>a{font-size:13.5px}
+#page-start .spick .wrap,#page-start .shelp .wrap{max-width:1160px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+#page-start .sfoot .wrap{max-width:1160px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+#page-start .halves{gap:20px}
+#page-start .halves .half img{aspect-ratio:1400/1040!important;object-position:center 35%!important;margin-bottom:22px!important}
+#page-start .halves .half.fam,#page-start .halves .half.exp{padding-bottom:30px!important}
+#page-start .halves .half h2{font-size:23px;line-height:1.22;margin-bottom:8px}
+#page-start .halves .half p{font-size:14px;line-height:1.6;max-width:46ch}
+#page-start .halves .half h2,#page-start .halves .half p,#page-start .halves .half .btn{margin-left:32px;margin-right:32px}
+#page-start .halves .half .btn{margin-top:auto;font-size:13.5px}
+#page-start .halves .half p{margin-bottom:22px}
+#page-start .halves .half .big{font-size:28px;top:24px;left:26px}
+#page-start .halves .half svg{height:30px!important;top:26px!important;right:26px}
+#page-start .shelp{padding:28px 0 44px}
+#page-start .shelp-box{padding:30px 36px}
+#page-start .shelp-text h2{font-size:24px;margin-bottom:0}
 }
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "SAN Dental", "url": "https://sandental.kz", "telephone": "+77750070087", "address": [{"@type": "PostalAddress", "streetAddress": "Сейфуллина 5В", "addressLocality": "Атырау", "addressCountry": "KZ"}, {"@type": "PostalAddress", "streetAddress": "Абулхаир хана 69/5", "addressLocality": "Атырау", "addressCountry": "KZ"}], "sameAs": ["https://instagram.com/sandental_family", "https://instagram.com/sandental_expert"]}</script><header class="site shead h-family"><div class="wrap"><div class="srow">
 <a class="back" href="#start" title="На главную SAN Dental Clinic">← Главная</a>
@@ -2311,10 +2337,10 @@ body.theme-start header.site,body.theme-start footer.site{display:none!important
 <form class="f" data-form="lead"><label>Имя<input name="name" placeholder="Как к вам обращаться" required="" type="text"/></label><label>Номер телефона<input name="phone" placeholder="+7" required="" type="tel"/></label><label class="age" hidden="">Возраст ребёнка<input name="age" placeholder="Например, 5 лет" type="text"/></label>
 <button class="btn" type="submit">Отправить</button><button class="btn ghost" data-close="" type="button">Закрыть</button><p class="small muted">Нажимая кнопку, вы соглашаетесь на обработку данных.</p><p class="ok" hidden=""><b>Спасибо.</b> Менеджер свяжется с вами в ближайшее время.</p></form></dialog></body></html>
 <script>
-/* стартовая: на компьютерах одинаковые пропорции на любой ширине (макет 1150px) */
+/* стартовая: на компьютерах одинаковые пропорции на любой ширине (макет 1280px) */
 (function(){var page=document.getElementById('page-start');if(!page)return;
 function fit(){var w=document.documentElement.clientWidth;page.style.zoom='';
-if(window.innerWidth>=1024){var base=parseFloat(getComputedStyle(document.body).zoom)||1;page.style.zoom=w/(1150*base)}}
+if(window.innerWidth>=1024){var base=parseFloat(getComputedStyle(document.body).zoom)||1;page.style.zoom=w/(1280*base)}}
 window.addEventListener('resize',fit);window.addEventListener('hashchange',fit);fit()})();
 </script>
 </body></html>
