@@ -12,7 +12,7 @@ export async function GET() {
       "content-type": "text/html; charset=utf-8",
       "cache-control": "public, max-age=0, must-revalidate",
       "content-security-policy":
-        "default-src 'self' https: data:; script-src 'self' 'unsafe-inline' https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data:; frame-src 'self' https://www.youtube.com; connect-src 'self' https:;",
+        "default-src 'self' https: data:; script-src 'self' 'unsafe-inline' https://www.youtube.com https://www.googletagmanager.com https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data:; frame-src 'self' https://www.youtube.com; connect-src 'self' https:;",
       "referrer-policy": "strict-origin-when-cross-origin",
       "x-content-type-options": "nosniff",
     },
