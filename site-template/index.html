@@ -1267,6 +1267,29 @@ body:has(#page-about:not([hidden]),#page-implants:not([hidden]))>footer.site{dis
 .idlg{width:min(900px,94vw);max-width:94vw;max-height:90vh;overflow:auto;box-sizing:border-box}.ix{float:right;border:0;background:none;font-size:28px;cursor:pointer}
 .iba{display:grid;grid-template-columns:1fr 1fr;gap:12px}.istages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.irev{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.irev>div:last-child{display:grid;gap:16px}
 @media(max-width:760px){.iba,.istages,.irev{grid-template-columns:1fr}}
+/* имплантация: широкие карточки, отступ, анимация этапов */
+#page-implants #i03 .grid+p{margin-top:28px}
+@media(min-width:761px){#page-implants .hero .hero-text{width:64%;max-width:880px}
+#page-implants .hero .trust{grid-template-columns:repeat(2,1fr);max-width:none;gap:12px}
+#page-implants .hero .trust .t{font-size:13px;padding:18px 16px;line-height:1.4}}
+@media(min-width:1000px){#page-implants .hero .trust{grid-template-columns:repeat(4,1fr)}}
+#i04{transition:background-color .8s}
+#i04.fx[data-step="1"],#i04.fx[data-step="2"]{background:#fbf9f6}
+#i04.fx[data-step="3"],#i04.fx[data-step="4"]{background:#f5f1ea}
+#i04.fx[data-step="5"],#i04.fx[data-step="6"]{background:#eee7dc}
+#i04.fx[data-step="7"]{background:#e8dfd1}
+#i04.fx .vstep{opacity:.001;transform:translateX(60px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+#i04.fx .vstep.in{opacity:1;transform:none}
+#i04 .vstep::after{content:"";position:absolute;left:21px;top:46px;bottom:0;width:3px;background:var(--dark);transform-origin:top;transform:scaleY(var(--p,0))}
+#i04 .vstep:last-child::after{display:none}
+#i04 .vnum .ic{transition:background-color .4s,color .4s,transform .5s cubic-bezier(.3,1.8,.5,1),box-shadow .4s}
+#i04 .vstep.on .vnum .ic{background:var(--dark);color:#fff;transform:scale(1.2);box-shadow:0 0 0 8px rgba(57,53,46,.12)}
+#i04 .vbody{border-radius:16px;transition:background-color .5s,box-shadow .5s;padding:0 18px 16px;margin-left:-18px}
+#i04 .vstep.act .vbody{background:#fff;box-shadow:0 18px 40px rgba(57,53,46,.12)}
+@media(min-width:1000px){#i04 .steps-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}
+#i04 .steps-head .hd{position:sticky;top:120px;align-self:start;max-width:none}
+#i04.fx .steps-head .hd::after{content:"0" attr(data-n);display:block;margin-top:24px;font-size:160px;font-weight:700;line-height:1;color:var(--brown);opacity:.18}}
+@media(prefers-reduced-motion:reduce){#i04,#i04 *{transition:none!important}#i04.fx .vstep{transform:none}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "SAN Dental", "url": "https://sandental.kz", "telephone": "+77750070087", "address": [{"@type": "PostalAddress", "streetAddress": "Сейфуллина 5В", "addressLocality": "Атырау", "addressCountry": "KZ"}, {"@type": "PostalAddress", "streetAddress": "Абулхаир хана 69/5", "addressLocality": "Атырау", "addressCountry": "KZ"}], "sameAs": ["https://instagram.com/sandental_family", "https://instagram.com/sandental_expert"]}</script><header class="site shead h-family"><div class="wrap"><div class="srow">
 <a class="back" href="#start" title="На главную SAN Dental Clinic">← Главная</a>
 <nav class="smenu"><a href="#about">О клинике</a><details class="dd wide"><summary>Взрослым</summary><ul><li><a href="#implants">Имплантация и комплексные случаи</a></li><li><a href="#prosthetics">Протезирование (коронки, виниры)</a></li><li><a href="#ortho">Ортодонтия (брекеты, элайнеры)</a></li><li><a href="#tmj">Лечение сустава челюсти (ВНЧС)</a></li><li><a href="#surgery">Челюстно-лицевая хирургия</a></li><li><a href="#therapy">Лечение и реставрация зубов</a></li><li><a href="#adult-sleep">Лечение зубов во сне</a></li><li><a href="#gums">Лечение дёсен (пародонтология)</a></li><li><a href="#hygiene">Профессиональная гигиена</a></li></ul></details><details class="dd"><summary>Детям</summary><ul><li><a href="#kids">Детское лечение зубов</a></li><li><a href="#kids-sleep">Лечение детей во сне</a></li><li><a href="#special">Лечение особенных детей</a></li><li><a href="#kids-ortho">Брекеты и элайнеры ребёнку</a></li></ul></details><a href="#doctors">Наши врачи</a><a href="#works">Наши работы</a><a href="#reviews">Отзывы</a><a href="#blog">Полезные статьи</a><a href="#contacts">Контакты</a></nav>
@@ -2253,7 +2276,15 @@ body:has(#page-about:not([hidden]),#page-implants:not([hidden]))>footer.site{dis
 <ul class="clean" style="margin-bottom:18px"><li>Расскажите о ситуации до приезда: менеджер уточнит детали, врач подскажет, что можно сделать в вашем случае</li><li>Консультацию и первый этап лечения планируем в один приезд</li><li>Помогаем подобрать даты, подсказываем, где остановиться, и остаёмся на связи после возвращения домой</li><li>Гарантия действует независимо от того, в каком городе вы живёте</li></ul>
 <div class="chips"><a class="btn" data-inactive="1" data-lead="Спланировать приезд" href="javascript:void(0)">Спланировать приезд</a><button class="btn ghost" data-close="" type="button">Закрыть</button></div></dialog><dialog id="lead"><h3>Получить консультацию</h3><p class="muted" style="margin-bottom:16px">Оставьте имя и номер, менеджер свяжется с вами и подберёт удобное время.</p>
 <form class="f" data-form="lead"><label>Имя<input name="name" placeholder="Как к вам обращаться" required="" type="text"/></label><label>Номер телефона<input name="phone" placeholder="+7" required="" type="tel"/></label><label class="age" hidden="">Возраст ребёнка<input name="age" placeholder="Например, 5 лет" type="text"/></label>
-<button class="btn" type="submit">Отправить</button><button class="btn ghost" data-close="" type="button">Закрыть</button><p class="small muted">Нажимая кнопку, вы соглашаетесь на обработку данных.</p><p class="ok" hidden=""><b>Спасибо.</b> Менеджер свяжется с вами в ближайшее время.</p></form></dialog><script>document.querySelectorAll('[data-case]').forEach(function(c){function o(){document.getElementById(c.dataset.case).showModal()}c.addEventListener('click',o);c.addEventListener('keydown',function(e){if(e.key==='Enter')o()})});document.querySelectorAll('.ix').forEach(function(b){b.addEventListener('click',function(){b.closest('dialog').close()})});</script></body></html>
+<button class="btn" type="submit">Отправить</button><button class="btn ghost" data-close="" type="button">Закрыть</button><p class="small muted">Нажимая кнопку, вы соглашаетесь на обработку данных.</p><p class="ok" hidden=""><b>Спасибо.</b> Менеджер свяжется с вами в ближайшее время.</p></form></dialog><script>document.querySelectorAll('[data-case]').forEach(function(c){function o(){document.getElementById(c.dataset.case).showModal()}c.addEventListener('click',o);c.addEventListener('keydown',function(e){if(e.key==='Enter')o()})});document.querySelectorAll('.ix').forEach(function(b){b.addEventListener('click',function(){b.closest('dialog').close()})});</script><script>(function(){var s=document.getElementById('i04');if(!s||!window.IntersectionObserver)return;
+var st=[].slice.call(s.querySelectorAll('.vstep')),hd=s.querySelector('.steps-head .hd'),wait=false;s.classList.add('fx');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{rootMargin:'0px 0px -12% 0px'});
+st.forEach(function(e){io.observe(e)});
+function draw(){wait=false;var line=window.innerHeight*.55,n=1;st.forEach(function(e,i){var r=e.getBoundingClientRect();if(!r.height)return;
+e.style.setProperty('--p',Math.max(0,Math.min(1,(line-r.top)/r.height)));var on=r.top<line;e.classList.toggle('on',on);if(on)n=i+1});
+st.forEach(function(e,i){e.classList.toggle('act',i===n-1)});s.dataset.step=n;hd.dataset.n=n}
+function q(){if(!wait){wait=true;requestAnimationFrame(draw)}}
+addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('hashchange',q);draw()})();</script></body></html>
 <script>
 /* все страницы: на компьютерах одинаковые пропорции на любой ширине (макет 1280px) */
 (function(){var parts=document.querySelectorAll('main.page,body>header.shead,body>footer.site');
