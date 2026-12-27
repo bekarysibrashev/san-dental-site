@@ -1269,7 +1269,7 @@ body:has(#page-about:not([hidden]),#page-implants:not([hidden]))>footer.site{dis
 @media(max-width:760px){.iba,.istages,.irev{grid-template-columns:1fr}}
 /* имплантация: широкие карточки, отступ, анимация этапов */
 #page-implants #i03 .grid+p{margin-top:28px}
-@media(min-width:761px){#page-implants .hero .hero-text{width:64%;max-width:880px}
+@media(min-width:761px){#page-implants .hero .hero-text{width:58%;max-width:792px}
 #page-implants .hero .trust{grid-template-columns:repeat(2,1fr);max-width:none;gap:12px}
 #page-implants .hero .trust .t{font-size:13px;padding:18px 16px;line-height:1.4}}
 @media(min-width:1000px){#page-implants .hero .trust{grid-template-columns:repeat(4,1fr)}}
@@ -1290,6 +1290,32 @@ body:has(#page-about:not([hidden]),#page-implants:not([hidden]))>footer.site{dis
 #i04 .steps-head .hd{position:sticky;top:120px;align-self:start;max-width:none}
 #i04.fx .steps-head .hd::after{content:"0" attr(data-n);display:block;margin-top:24px;font-size:160px;font-weight:700;line-height:1;color:var(--brown);opacity:.18}}
 @media(prefers-reduced-motion:reduce){#i04,#i04 *{transition:none!important}#i04.fx .vstep{transform:none}}
+/* правки: сон, цены, врачи, работы, мобильная версия */
+#page-implants #i05 .photo{position:relative;isolation:isolate;overflow:visible!important;aspect-ratio:auto!important;background:none!important;margin:0 24px 36px 0}
+#page-implants #i05 .photo::before{content:"";position:absolute;inset:24px -24px -24px 24px;background:linear-gradient(135deg,#E8DFD1,#CFC2AE);border-radius:24px;z-index:-1}
+#page-implants #i05 .photo img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 24px 50px rgba(57,53,46,.25);filter:saturate(.95) contrast(1.04) sepia(.06)}
+#page-implants #i05 .photo::after{content:"Вы спите — мы рядом\A Анестезиолог-реаниматолог, опыт 10 лет";white-space:pre;position:absolute;left:-14px;bottom:-22px;background:#39352E;color:#fff;font-size:13px;line-height:1.7;padding:14px 20px;border-radius:14px;box-shadow:0 12px 28px rgba(57,53,46,.3)}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){#page-implants #i05 .photo{animation:sleepin linear both;animation-timeline:view();animation-range:entry 10% cover 35%}}}
+@keyframes sleepin{from{opacity:0;transform:translateY(50px) scale(.94)}to{opacity:1;transform:none}}
+#i06 .offers{align-items:stretch}#i06 .panel{display:flex;flex-direction:column;gap:12px;height:auto}
+#i06 .panel>p:first-child{align-self:flex-start;background:#E5DED2;text-transform:uppercase;font-size:11px;font-weight:600;padding:4px 10px;border-radius:4px}
+#i06 .panel>p[style]{margin-top:auto;padding-top:14px}#i06 .offers+p{margin-top:22px}
+#page-implants .idoc .spec{font-style:italic;font-weight:300;color:#8A847A;margin:8px 0 14px;line-height:1.55}
+#page-implants .idoc .small{color:#5F594F;line-height:1.55}
+.icase figure{position:relative}.icase figcaption{position:absolute;left:8px;bottom:8px;margin:0;padding:3px 10px;border-radius:5px;background:rgba(70,68,66,.62);color:#fff;font-size:12px}
+#i04{overflow-x:clip}
+@media(max-width:1023px){.smenu .dd summary,.smenu .dd[open] summary,.shead .smenu .dd summary{border-bottom:0!important}}
+@media(max-width:760px){
+#i04.fx .vstep{transform:translateY(30px)}#i04.fx .vstep.in{transform:none}
+#page-implants #i05 .photo{margin:8px 14px 40px 0}
+#page-implants #i05 .photo::before{inset:14px -14px -14px 14px}
+#page-implants #i05 .photo::after{left:10px;font-size:11px;padding:10px 14px}
+#page-implants .idoc{flex-direction:column}#page-implants .idoc>img{width:100%}
+#page-start .halves .half{padding:0 20px 20px!important;justify-content:flex-start!important}
+#page-start .halves .half::before,#page-start .halves .half::after{display:none!important}
+#page-start .halves .half>img{position:relative!important;order:-1!important;inset:auto!important;flex:0 0 auto;width:calc(100% + 40px)!important;max-width:none!important;height:290px!important;margin:48px -20px 16px!important;border-radius:0!important;object-fit:cover;object-position:center top!important;transform:none!important}
+#page-start .halves .half>.big{position:absolute!important;top:13px!important;left:18px!important;font-size:21px!important;margin:0!important;text-shadow:none!important}
+#page-start .halves .half>svg{top:12px!important;right:16px!important;left:auto!important;height:25px!important;text-shadow:none!important}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "SAN Dental", "url": "https://sandental.kz", "telephone": "+77750070087", "address": [{"@type": "PostalAddress", "streetAddress": "Сейфуллина 5В", "addressLocality": "Атырау", "addressCountry": "KZ"}, {"@type": "PostalAddress", "streetAddress": "Абулхаир хана 69/5", "addressLocality": "Атырау", "addressCountry": "KZ"}], "sameAs": ["https://instagram.com/sandental_family", "https://instagram.com/sandental_expert"]}</script><header class="site shead h-family"><div class="wrap"><div class="srow">
 <a class="back" href="#start" title="На главную SAN Dental Clinic">← Главная</a>
 <nav class="smenu"><a href="#about">О клинике</a><details class="dd wide"><summary>Взрослым</summary><ul><li><a href="#implants">Имплантация и комплексные случаи</a></li><li><a href="#prosthetics">Протезирование (коронки, виниры)</a></li><li><a href="#ortho">Ортодонтия (брекеты, элайнеры)</a></li><li><a href="#tmj">Лечение сустава челюсти (ВНЧС)</a></li><li><a href="#surgery">Челюстно-лицевая хирургия</a></li><li><a href="#therapy">Лечение и реставрация зубов</a></li><li><a href="#adult-sleep">Лечение зубов во сне</a></li><li><a href="#gums">Лечение дёсен (пародонтология)</a></li><li><a href="#hygiene">Профессиональная гигиена</a></li></ul></details><details class="dd"><summary>Детям</summary><ul><li><a href="#kids">Детское лечение зубов</a></li><li><a href="#kids-sleep">Лечение детей во сне</a></li><li><a href="#special">Лечение особенных детей</a></li><li><a href="#kids-ortho">Брекеты и элайнеры ребёнку</a></li></ul></details><a href="#doctors">Наши врачи</a><a href="#works">Наши работы</a><a href="#reviews">Отзывы</a><a href="#blog">Полезные статьи</a><a href="#contacts">Контакты</a></nav>
