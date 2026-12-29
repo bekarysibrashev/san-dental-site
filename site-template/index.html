@@ -2671,14 +2671,64 @@ document.querySelectorAll('#i10 .irev .card,#p-rev .prc,#o-rev .irev .card').for
   var all=text.textContent.replace(/[«»]/g,'');
   var parts=(all.match(/[^.!?\n]+[.!?]+/g)||[]).map(function(s){return s.trim()}).filter(function(s){return s.length>12&&s.length<110});
   var best=parts.find(function(s){return /рекоменд|доверя|алғыс|рахмет|очень доволен|лучшие/i.test(s)})||parts[0];
-  if(best){var q=document.createElement('p');q.className='rv-quote';q.textContent='«'+best+'»';text.before(q)}
+  if(best&&all.length>220){var q=document.createElement('p');q.className='rv-quote';q.textContent='«'+best+'»';text.before(q)}
   var name=c.querySelector('b');
   if(name){var av=document.createElement('span');av.className='rv-av';av.setAttribute('aria-hidden','true');av.textContent=name.textContent.trim().charAt(0);c.prepend(av)}
   [].forEach.call(c.querySelectorAll('i,p'),function(e){if(e.textContent.trim()==='★★★★★')e.classList.add('rv-stars')});
-  if(all.length>220){text.classList.add('rv-clip');var m=document.createElement('button');m.type='button';m.className='rv-more';m.textContent='Читать полностью';
-    m.onclick=function(){var cut=text.classList.toggle('rv-clip');m.textContent=cut?'Читать полностью':'Свернуть'};text.after(m)}
+  
 });
 </script>
+<style>
+:is(#o-choice,#o-book,#o-doctors,#o-map) .hd :is(h2,p){margin-left:0!important;margin-right:auto!important;text-align:left!important;padding-left:0!important}
+:is(#o-choice,#o-map) .hd{max-width:none!important;width:100%;align-items:flex-start!important;text-align:left!important}
+#o-book .bk-total{border-top:0!important;margin-top:0!important}
+#o-works{padding-block:24px}#o-works .hd{margin-bottom:14px}#o-works .hd h2{font-size:30px}
+#o-works .grid{max-width:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}
+#o-works .icase{position:relative;display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:176px;padding:10px 12px 10px 228px}
+#o-works .icase figure{position:absolute;left:12px;width:200px;height:calc(50% - 13px);margin:0}#o-works .icase figure:nth-of-type(1){top:10px}#o-works .icase figure:nth-of-type(2){bottom:10px}
+#o-works .icase img{width:100%;height:100%;aspect-ratio:auto!important;object-fit:cover}
+#o-works .icase :is(h3,p){margin:0;text-align:left}#o-works .icase h3{font-size:16px}#o-works .icase p{font-size:12px;line-height:1.35}
+#o-works .pnote{margin-top:12px}
+#o-rev .irev{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:18px}
+#o-rev .irev>div:last-child{display:contents!important}
+#o-rev .irev .card{display:flex;flex-direction:column;margin:0}#o-rev .irev .card>p:last-child{margin-top:auto;padding-top:12px}
+#o-faq{background:#f5f4f1}#o-faq .ofaq{max-width:720px;padding:16px 0}
+#o-faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#76532f}#o-faq summary::-webkit-details-marker{display:none}
+#o-faq summary::after{content:"↗";flex:none;width:24px;height:24px;border-radius:50%;background:#e3d9cb;display:grid;place-items:center;font-size:13px;transition:transform .35s}
+#o-faq details[open] summary::after{transform:rotate(90deg)}
+#o-map .card{padding:14px}#o-map .bimg{height:300px;transition:transform .6s}#o-map h3{margin:6px 0}
+#o-map .pbtn{background:none;border:0;padding:0;text-decoration:underline;color:#76532f;margin-top:10px}
+#o-map .pnote{display:flex;flex-wrap:wrap;align-items:center;gap:26px;text-align:left}#o-map .pnote br{display:none}
+#o-mse .pwide{position:relative;overflow:hidden;isolation:isolate}
+.mse-art{position:absolute;right:-30px;top:-10px;width:560px;max-width:90%;opacity:.17;z-index:-1;pointer-events:none;color:#76532f}
+.mse-art .l{transform:translateX(calc(var(--k,0) * -46px))}.mse-art .r{transform:translateX(calc(var(--k,0) * 46px))}
+.mse-art .l,.mse-art .r,.mse figure{transition:transform .25s linear,opacity .5s,filter .5s,box-shadow .5s}
+.mse-art .s{transform-box:fill-box;transform-origin:center;transform:rotate(calc(var(--k,0) * 540deg))}
+.mse.fx figure{opacity:.35;filter:grayscale(1);transform:translateY(14px)}
+.mse.fx figure.on{opacity:1;filter:none;transform:none}.mse.fx figure.on img{box-shadow:0 12px 26px #513b2233}
+.mse-bar{width:100%;height:4px;background:#e3d9cb;border-radius:4px;margin-top:18px}.mse-bar i{display:block;height:100%;width:calc(var(--k,0) * 100%);background:#76532f;border-radius:4px}
+@media(max-width:900px){#o-works .grid{grid-template-columns:1fr!important}#o-works .icase{padding-left:144px}#o-works .icase figure{width:120px}#o-rev .irev{grid-template-columns:1fr!important}#o-map .bimg{height:200px}}
+</style>
+<script>
+(function(){
+  var sec=document.getElementById('o-mse'); if(!sec) return;
+  var card=sec.querySelector('.pwide'), row=sec.querySelector('.mse'), figs=row.querySelectorAll('figure');
+  var screw=function(x,y){return '<g class="s"><circle cx="'+x+'" cy="'+y+'" r="17"/><path d="M'+(x-9)+' '+y+'h18M'+x+' '+(y-9)+'v18"/></g>'};
+  var half=function(c,d){var x=200+d*34;return '<g class="'+c+'"><rect x="'+(x-22)+'" y="70" width="44" height="180" rx="20"/>'+screw(x,95)+screw(x,225)+'<path d="M'+(x+d*22)+' 135L'+(x+d*105)+' 185h'+(d*30)+'M'+(x+d*22)+' 180L'+(x+d*90)+' 225h'+(d*45)+'"/><rect x="'+(x+d*135-25)+'" y="170" width="50" height="70" rx="18"/></g>'};
+  card.insertAdjacentHTML('afterbegin','<svg class="mse-art" viewBox="-40 40 480 240" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M150 160h100" stroke-dasharray="4 10"/>'+half('l',-1)+half('r',1)+'</svg>');
+  row.insertAdjacentHTML('afterend','<div class="mse-bar" aria-hidden="true"><i></i></div>');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  row.classList.add('fx');
+  function draw(){
+    var r=row.getBoundingClientRect(); if(!r.height) return;
+    var k=Math.max(0,Math.min(1,(innerHeight*.98-r.top)/(innerHeight*.4)));
+    card.style.setProperty('--k',k.toFixed(3));
+    figs.forEach(function(f,i){f.classList.toggle('on',k>i/figs.length+.05)});
+  }
+  addEventListener('scroll',draw,{passive:true}); addEventListener('resize',draw); addEventListener('hashchange',function(){setTimeout(draw,80)}); draw();
+})();
+</script>
+
 <style>
 @media(min-width:761px){#page-prosthetics .hero .hero-text{width:48%;max-width:660px;container-type:inline-size}
 #page-prosthetics .hero .trust{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;gap:1.3cqw}
