@@ -2552,4 +2552,40 @@ document.querySelectorAll('#case1,#case2,#case3').forEach(function(d){
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
  });
 });
-</script></body></html>
+</script><style>
+.zm{position:relative;cursor:zoom-in;overflow:hidden}
+.zm img{transition:filter .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.zm::after{content:"Смотреть детально";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:600;font-size:14px;opacity:0;transition:opacity .35s;pointer-events:none}
+@media(hover:hover){.zm:hover img{filter:brightness(.45);transform:scale(1.05)}.zm:hover::after{opacity:1}}
+@media(hover:none){.zm::after{content:"⤢";inset:8px 8px auto auto;width:28px;height:28px;border-radius:8px;background:#0008;opacity:1}}
+#zoom{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:16px;box-sizing:border-box;border:0;border-radius:0;background:#111e;color:#fff;overflow:hidden}
+#zoom[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center}
+#zoom img{width:100%;height:100%;min-height:0;max-width:1400px;object-fit:contain}
+#zoom button{background:#ffffff22;color:#fff;border:0;border-radius:999px;width:46px;height:46px;font-size:22px;cursor:pointer}
+#zoom .zx{position:absolute;top:14px;right:14px}
+</style>
+<dialog id="zoom" aria-label="Просмотр фото"><button class="zx" aria-label="Закрыть">✕</button><img alt=""><div><button class="zp" aria-label="Предыдущее">‹</button> <span></span> <button class="zn" aria-label="Следующее">›</button></div></dialog>
+<script>
+(function(){
+  var z=document.getElementById('zoom'), big=z.querySelector('img'), num=z.querySelector('span'), list=[], i=0;
+  var works=[].filter.call(document.querySelectorAll('section'),function(s){var h=s.querySelector('h1,h2');return h&&/работ/i.test(h.textContent)});
+  var imgs=[].slice.call(document.querySelectorAll('[data-case] img,dialog[id*="case"] img,#page-works figure img,#page-works .card img'));
+  works.forEach(function(s){imgs=imgs.concat([].slice.call(s.querySelectorAll('img')))});
+  imgs.forEach(function(m){m.parentElement.classList.add('zm')});
+  function show(k){i=(k+list.length)%list.length;big.src=list[i].src;big.alt=list[i].alt;num.textContent=(i+1)+' / '+list.length}
+  document.addEventListener('click',function(e){
+    var box=e.target.closest('.zm'); if(!box) return;
+    var img=box.querySelector('img'), card=img.closest('[data-case],dialog')||img.closest('#page-works section')||img.closest('.card')||box;
+    var full=card&&card.dataset.case&&document.getElementById(card.dataset.case);
+    list=[].slice.call((full||card||box).querySelectorAll('img'));
+    var k=list.findIndex(function(m){return m.src===img.src});
+    if(k<0){list=[].slice.call(card.querySelectorAll('img'));k=list.indexOf(img)}
+    e.preventDefault();e.stopPropagation();show(k);z.showModal();
+  },true);
+  z.querySelector('.zp').onclick=function(){show(i-1)};
+  z.querySelector('.zn').onclick=function(){show(i+1)};
+  z.addEventListener('click',function(e){if(e.target===z||e.target.classList.contains('zx'))z.close()});
+  z.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+})();
+</script>
+</body></html>
